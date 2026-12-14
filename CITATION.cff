@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and identify the exact repository commit and dataset version. Please also cite the associated ISB manuscript."
+title: "The Bioenergetic Stability Index (ISB): Stochastic-Spatiotemporal Computational Framework"
+type: software
+authors:
+  - family-names: Cefiyana
+    orcid: "https://orcid.org/0009-0008-4324-9515"
+repository-code: "https://github.com/cefiyana-clover/ISB_Stochastic_Framework"
+url: "https://fiveleafclover.org"
+abstract: "An open-source in silico computational neuroscience research framework investigating stochastic astrocytic bioenergetic dynamics, glutamate homeostasis, and metabolic vulnerability across a cortical graph."
+keywords:
+  - computational neuroscience
+  - bioenergetics
+  - stochastic dynamics
+  - astrocytes
+  - scientific computing
+  - Monte Carlo
+references:
+  - type: unpublished
+    title: "The Bioenergetic Stability Index (ISB): A Multi-Scale Stochastic-Spatiotemporal Framework of Focal Phase Transitions in Major Depressive Phenotypes"
+    authors:
+      - family-names: Cefiyana
+        orcid: "https://orcid.org/0009-0008-4324-9515"
+    year: 2026
+    url: "https://ssrn.com/abstract=6913658"
