@@ -31,6 +31,8 @@ Its central hypothesis is that interactions among metabolic vulnerability, cumul
 
 ---
 
+**Project documentation:** [Contributing](CONTRIBUTING.md) · [Research roadmap](ROADMAP.md) · [Citation metadata](CITATION.cff) · [Baseline release notes](RELEASE_NOTES.md)
+
 ## 1. Scientific and Mathematical Architecture
 
 The manuscript proposes coupled nonlinear Itô stochastic dynamics with graph-based spatial coupling. The historical implementation uses a Patankar-type semi-implicit Euler–Maruyama-inspired scheme with explicit lower-bound clipping ($\Delta t=0.1$ day). Formal dimensional consistency, unconditional positivity, bistability, convergence, and correspondence between the continuous equations and numerical implementation require further investigation.
