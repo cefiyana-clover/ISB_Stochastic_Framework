@@ -1,0 +1,5 @@
+# Python 3.12.16 was used to test this archive.
+numpy==2.3.5
+matplotlib==3.10.8
+# Only verify_results.py requires SciPy.
+scipy==1.17.0
