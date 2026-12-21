@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it and identify the exact repository commit and dataset version. Please also cite the associated ISB manuscript."
+message: "Cite the exact Git commit or tag and dataset version you used. The code in this repository is the historical baseline. Cite the K4 P2 manuscript separately for the revised study."
 title: "The Bioenergetic Stability Index (ISB): Stochastic-Spatiotemporal Computational Framework"
 type: software
 authors:
@@ -7,19 +7,33 @@ authors:
     orcid: "https://orcid.org/0009-0008-4324-9515"
 repository-code: "https://github.com/cefiyana-clover/ISB_Stochastic_Framework"
 url: "https://fiveleafclover.org"
-abstract: "An open-source in silico computational neuroscience research framework investigating stochastic astrocytic bioenergetic dynamics, glutamate homeostasis, and metabolic vulnerability across a cortical graph."
+abstract: >-
+  Historical research software for stochastic modeling of astrocytic energy
+  supply, glutamate clearance and metabolic vulnerability across 148 cortical
+  regions. The repository also documents the separate Track B K4 P2 study
+  of 50,000 paired synthetic profiles in major depressive disorder research.
 keywords:
   - computational neuroscience
   - bioenergetics
   - stochastic dynamics
   - astrocytes
+  - major depressive disorder
   - scientific computing
   - Monte Carlo
 references:
+  - type: unpublished
+    title: "The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research"
+    authors:
+      - family-names: Cefiyana
+        orcid: "https://orcid.org/0009-0008-4324-9515"
+    year: 2026
+    version: "1.1"
+    notes: "Manuscript revision describing Track B v2.1, K4 P2. The historical source tag covers a different experiment."
   - type: unpublished
     title: "The Bioenergetic Stability Index (ISB): A Multi-Scale Stochastic-Spatiotemporal Framework of Focal Phase Transitions in Major Depressive Phenotypes"
     authors:
       - family-names: Cefiyana
         orcid: "https://orcid.org/0009-0008-4324-9515"
     year: 2026
-    url: "https://ssrn.com/abstract=6913658"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6913658"
+    notes: "Earlier manuscript title. Check the version displayed by the SSRN record."

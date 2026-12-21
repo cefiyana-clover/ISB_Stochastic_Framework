@@ -1,52 +1,68 @@
-# Historical Research Baseline — Release Notes
+# ISB version history
 
-**Proposed tag:** `v0.1.0-research-baseline`  
-**Status:** Release preparation; tag and GitHub Release must be created separately.  
-**Prepared:** December 14, 2026.
+[Overview](README.md) · [K4 P2 study guide](docs/K4_P2.md) · [Roadmap](ROADMAP.md)
 
-This baseline preserves the existing stochastic-spatiotemporal research implementation and documents its scientific scope and limitations before fundamental audit and reconstruction.
+## 22 December 2026 — Documentation update on main
 
-## Included scope
+This update documents manuscript v1.1 and the Track B v2.1 K4 P2 experiment. The source, input metadata, dependency list, license and historical figures remain unchanged. No K4 P2 runtime, analysis data, new software tag or Zenodo deposit accompanies this documentation change.
 
-- Four historical computational entry points in `SRC/`: data ingestion, spatiotemporal engine, multi-GPU Monte Carlo, and visualization.
-- 148-region Destrieux cortical graph and synthetic metabolic reserve parameterization.
-- Historical experiment configuration: 40 parameter-sweep conditions, 100,000 paired synthetic profiles evaluated in two regimes (200,000 trajectories), 10,000 integration steps per trajectory, and seven manuscript figures.
-- README, contribution guidelines, research roadmap and citation metadata.
+| Feature | Historical research baseline | Track B v2.1, K4 P2 |
+| --- | --- | --- |
+| Synthetic profiles | 100,000 | 50,000 |
+| Primary trajectories | 200,000 | 100,000 |
+| Random inputs between regimes | Separate seed ranges | Matched within profile |
+| ATP event rule | Minimum across regions below 0.50 mM for 20 consecutive steps | Same region below 0.50 mM at 21 consecutive regular observations |
+| Clock | Historical day labels, step 0.1 | Uncalibrated model time, observation interval 0.1 |
+| Computation | PyTorch, double precision, historical dual T4 setup | Double-precision CUDA kernels on H200 |
+| Availability here | Four source scripts, selected metadata and seven figures | Study summary, evidence inventory and verification instructions |
 
-## Source identity
+The distinction in event rules matters. The historical detector increments a single counter for a profile whenever its regional minimum is low. The identity of the lowest region can change during that sequence. K4 P2 requires a continuous sequence at one site. The two experiments also use different sampling designs and supply rules. Their frequencies cannot be pooled or compared as a measure of software accuracy.
 
-The code snapshot referenced for this documentation is repository commit `84aaf503f12d396ca22ea792e5e00df2ed04b1c1` (README revision). The final release should target the subsequent documentation-complete commit, after confirming that the following source blobs remain unchanged.
+## 14 December 2026 — Historical research baseline
 
-| Source path | Git blob SHA |
+**Published pre-release** · [v0.1.0-research-baseline](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/releases/tag/v0.1.0-research-baseline) · [Source snapshot](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/7c7daf41377c48539320073a6899abffd08cad50) · [Original methods and tables](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/blob/v0.1.0-research-baseline/README.md)
+
+The original study used 148 Destrieux regions, 40 parameter-sweep conditions and 10,000 steps per trajectory. The tagged documentation records the original equations, rates, figures, limitations and dissemination statistics. Terms such as “bifurcation” in historical output fields label operational events. Those labels alone do not establish a physical mechanism.
+
+### Historical environment
+
+To inspect the original code in its own checkout, use the published tag. These commands set up a Python environment on a Unix-like system. They do not launch a simulation.
+
+```bash
+git clone --branch v0.1.0-research-baseline --single-branch https://github.com/cefiyana-clover/ISB_Stochastic_Framework.git
+cd ISB_Stochastic_Framework
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+For Windows PowerShell, use `.\.venv\Scripts\Activate.ps1` to activate the environment. The historical [requirements](requirements.txt) set minimum versions. They cannot reconstruct the exact historical installation.
+
+1. [Stage 1](SRC/script01_data_ingestion.py) fetches atlas data and generates regional arrays. When run as a file, it writes under `SRC/ISB_Empirical_Vault/`. The tracked [top-level directory](ISB_Empirical_Vault/) contains selected JSON files only. Run in a separate working copy so generated outputs stay separate from archived material.
+2. [Stage 2](SRC/script02_sde_pde_engine.py) reads generated arrays and performs the historical sweep and recovery experiments.
+3. [Stage 3](SRC/script03_multigpu_montecarlo.py) runs the large historical workload. Check the device selection and compute budget first. The script can fall back to CPU when CUDA is unavailable.
+4. [Stage 4](SRC/script04_master_visual_engine.py) reads archived NPY and CSV outputs. Review the Kaggle input paths and figure output directory before running it elsewhere.
+
+No cross-platform execution guarantee is implied. For the current manuscript’s CPU checks, use the [separate analysis guide](docs/K4_P2.md#check-the-saved-evidence-on-a-cpu).
+
+### Historical file identities
+
+These Git blob IDs identify the source files in the published tag. They provide a way to check that the historical code has been preserved. Each ID covers file content only.
+
+| Path | Git blob ID |
 | --- | --- |
 | `SRC/script01_data_ingestion.py` | `bfd91d6f1d70e2944cb4ed1122987007f51b0b85` |
 | `SRC/script02_sde_pde_engine.py` | `7b44d949cb33c2cf9616fc81ce92167268867fec` |
 | `SRC/script03_multigpu_montecarlo.py` | `2fc47a0d23c0bf6a1baa02abae33721334b1ba48` |
 | `SRC/script04_master_visual_engine.py` | `8c8fdc9391fe9e4c233644269b3fbb6dcd06eafe` |
-| `requirements.txt` | `18889c54280940cb1c4d6cb5df32c2a0d6c4` |
+| `requirements.txt` | `18889c54280940cb1c4d6cb5df32c2a0f2a0d6c4` |
 
-These are Git blob identities, not SHA-256 checksums or proof of equivalence to notebook cells or the archived simulation environment.
+### Earlier research records
 
-## Archived research resources
+The following links come from the historical project documentation. Check the version shown by each record before citing or reusing its contents.
 
-- Current manuscript: https://ssrn.com/abstract=6913658
-- Historical Zenodo versions: https://doi.org/10.5281/zenodo.18289323
-- Zenodo V15 dataset: https://doi.org/10.5281/zenodo.20593280
-- Monte Carlo experimental artifacts: https://www.kaggle.com/datasets/cefiyana/isb-monte-carlo-200k-subject
-
-Historical archive versions are not presumed to be equivalent to the current manuscript or source snapshot.
-
-## Verification and limitations
-
-The maintainer-directed AI-assisted Phase I examination of original research materials reported artifact-level traceability, including recomputation of historical table summaries and comparison of seven archived figures. This release preparation does not repeat that examination, execute the repository pipeline, verify a complete locked environment, or independently reproduce the large-scale simulation.
-
-Open questions include mathematical and dimensional consistency, solver correspondence, formal bifurcation and stochastic escape claims, biological parameter calibration, regime attribution, and empirical testability.
-
-The software is a research baseline, not a clinical, production-certified or fully validated system.
-
-## Before publishing
-
-- Confirm the final target commit and the unchanged source blob identities.
-- Create the proposed tag only if it does not already exist.
-- Publish as a pre-release, with the scientific limitations above and links to separately archived data.
-- Keep the historical baseline immutable; document subsequent research changes separately.
+- [SSRN manuscript record](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6913658)
+- [Zenodo collection](https://doi.org/10.5281/zenodo.18289323)
+- [Zenodo V15 dataset](https://doi.org/10.5281/zenodo.20593280)
+- [Zenodo V14 deterministic manuscript](https://doi.org/10.5281/zenodo.20410094)
+- [Kaggle historical Monte Carlo data](https://www.kaggle.com/datasets/cefiyana/isb-monte-carlo-200k-subject)

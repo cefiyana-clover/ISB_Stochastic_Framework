@@ -1,6 +1,6 @@
 # Contributing to ISB
 
-The Bioenergetic Stability Index (ISB) welcomes contributions in computational neuroscience, applied mathematics, biophysics and scientific software engineering. This is an active **in silico research project**, not a validated clinical tool.
+The Bioenergetic Stability Index (ISB) welcomes contributions in computational neuroscience, applied mathematics, biophysics and scientific software engineering. The project studies synthetic systems **in silico**. Clinical use has not been validated.
 
 ## Before contributing
 
@@ -8,6 +8,12 @@ The Bioenergetic Stability Index (ISB) welcomes contributions in computational n
 - Check [existing issues](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/issues) before opening a new one.
 - For substantial changes to equations, model assumptions, parameterization or numerical algorithms, open an issue describing the proposed mechanism and evidence before implementing it.
 - Contributions that challenge the hypotheses or reproduce negative results are welcome.
+
+## Identify the study
+
+For [historical code](RELEASE_NOTES.md#historical-environment), include the Git tag or commit, the stage in `SRC/` and any local path changes. For [Track B K4 P2](docs/K4_P2.md), give the manuscript revision, the relevant table, figure or test ID and the version or checksum of the evidence you inspected. Say whether you checked a saved summary, regenerated a figure or reran the solver.
+
+When reporting numerical differences, preserve profile pairing and the exact observation rule. Give the reference calculation, tolerance, number of affected profiles and whether the difference changes event status, timing, site, recovery or only a state value. A small example with synthetic inputs is welcome.
 
 ## Report an issue
 
@@ -18,9 +24,9 @@ Do not post private clinical data, credentials, proprietary materials or third-p
 ## Submit a contribution
 
 1. Fork the repository and create a descriptive branch.
-2. Inspect the relevant code under `SRC/` and review the historical experiment configuration before executing it. See the README for environment and Kaggle-specific path limitations.
+2. Inspect the relevant code under `SRC/` and review the historical experiment configuration before executing it. See the [historical environment notes](RELEASE_NOTES.md#historical-environment) for Kaggle-specific paths. For a study documentation change, identify the exact evidence supporting it.
 3. Keep changes focused. Distinguish documentation corrections, implementation fixes, numerical methods, model assumptions and biological parameter changes.
-4. Provide verification appropriate to the change: analytical derivations, dimensional checks, small-scale numerical tests, convergence studies, controls or reproducible statistical comparisons. Record settings, seeds, input provenance and observed outputs.
+4. Support the change with analytical derivations, dimensional checks, small-scale numerical tests, convergence studies, controls or reproducible statistical comparisons as appropriate. Record settings, seeds, input provenance and observed outputs.
 5. Preserve historical outputs. Store new experimental results separately, with a clear version or commit reference. Do not overwrite archived evidence to make it agree with a revised model.
 6. Open a pull request summarizing the change, scientific rationale, tests performed, known limitations and any impact on earlier claims.
 
@@ -33,7 +39,7 @@ Do not post private clinical data, credentials, proprietary materials or third-p
 - Distinguish actual evidence, inference, planned tests and unresolved limitations.
 - Do not tune the model solely to recover historical plots or expected conclusions.
 
-No comprehensive automated test suite or cross-platform qualification is claimed at present. Document tests actually performed; do not label an unexecuted test as passing. Full Monte Carlo runs are not a prerequisite for proposing a localized change.
+No comprehensive automated test suite or cross-platform qualification is claimed at present. Report which tests you ran and identify any skipped checks. Full Monte Carlo runs are not a prerequisite for proposing a localized change.
 
 ## Licensing and attribution
 
@@ -41,4 +47,4 @@ Code contributions are made under the repository's GNU GPL v3 license. The separ
 
 The maintainer reviews changes for scientific integrity, reproducibility, and technical compatibility. Submission does not guarantee acceptance.
 
-Maintainer: Cefiyana — https://fiveleafclover.org
+Maintained by [Cefiyana](https://fiveleafclover.org).
