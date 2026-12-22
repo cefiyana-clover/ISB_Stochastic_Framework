@@ -12,16 +12,24 @@ The project investigates when a sustained regional ATP deficit can arise in a st
 | II. Scientific audit | Completed for the historical baseline | Examined the equations, biological assumptions, numerical implementation and interpretation of the original results. |
 | III. Model reconstruction and qualification | Completed for the Track B design used here | Defined the revised state, paired design, observation rules, numerical controls and criteria for evaluating the computational questions. |
 | IV. Monte Carlo experiment and review | K4 P2 completed, conclusions restricted to the reviewed scope | Evaluated 50,000 paired profiles. The [evidence guide](docs/K4_P2.md) separates descriptive findings from unresolved numerical and mechanistic questions. |
-| V. Manuscript and dissemination | Manuscript v1.1 prepared, public packaging in progress | Document the analysis, publish a versioned set of reproducible materials and link each paper revision to the data it uses. |
+| V. Manuscript and dissemination | Public data and code available | [Zenodo dataset](https://doi.org/10.5281/zenodo.25507760), [implementation](K4_P2/) and [manuscript record](https://ssrn.com/abstract=6913658). |
 
-A completed experiment can leave scientific questions open. P06, P08, P09 and PGEN all remain inconclusive. The existing [GitHub pre-release](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/releases/tag/v0.1.0-research-baseline) preserves the earlier research software.
+## Three experimental designs
 
-## Immediate priority — reproducible public materials
+| Design | Distinct synthetic profiles | Primary paths | Status |
+| --- | ---: | ---: | --- |
+| [Original](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline) | 100,000 | 200,000 | Completed historical experiment with a different event rule |
+| Track A | 1,000,000 | 2,000,000 | Proposed expansion. No results are attributed to this design. |
+| [Track B](docs/K4_P2.md) | 50,000 | 100,000 | Completed paired experiment with restricted conclusions |
 
-1. Separate the CPU analysis and plotting tools from the full simulation runtime. Identify the exact inputs required for each.
-2. Review redistribution rights, remove private operational details from public copies and generate checksums for the files actually distributed.
-3. Test the public copies in a clean environment. Check all 50,000 profile IDs, the paired table, reported intervals, formal decisions and seven manuscript figures.
-4. Link each public archive to its matching source snapshot. Add a version-specific DOI only after verifying the deposited contents.
+Track A and Track B share 20 capacity-by-challenge cells. Track A would extend the independent sample and increase replication in selected tests. More profiles can improve precision under a fixed design. They cannot correct a biased numerical method or establish the biological meaning of a parameter.
+
+## Proposed order of work
+
+1. **Reproduce the reported endpoints.** Check paired counts, intervals and figures from the [public files](K4_P2/README.md). Record any disagreement and distinguish analysis errors from simulation differences.
+2. **Resolve numerical uncertainty.** Revisit the 384 near-fold cases with independent calculations. Preserve the separation between agreement on event status and convergence of terminal concentrations.
+3. **Test individual mechanisms.** Separate the effects of stock, substrate availability, regional capacity, feedback and spatial loading. Predefine contrasts and evaluate them on new held-out profiles. P06, P08, P09 and PGEN remain inconclusive in the existing study.
+4. **Decide whether to expand.** Pilot each proposed panel, document its precision and cost, and scale only where additional profiles or replicas can resolve the question. A million-profile experiment remains conditional.
 
 ## Questions for subsequent studies
 

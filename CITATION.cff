@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Cite the exact Git commit or tag and dataset version you used. The code in this repository is the historical baseline. Cite the K4 P2 manuscript separately for the revised study."
-title: "The Bioenergetic Stability Index (ISB): Stochastic-Spatiotemporal Computational Framework"
+message: "Cite the code at the commit you used. Cite the Zenodo dataset for the paired outcomes and the manuscript for their interpretation."
+title: "The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research"
 type: software
 authors:
   - family-names: Cefiyana
@@ -8,32 +8,33 @@ authors:
 repository-code: "https://github.com/cefiyana-clover/ISB_Stochastic_Framework"
 url: "https://fiveleafclover.org"
 abstract: >-
-  Historical research software for stochastic modeling of astrocytic energy
-  supply, glutamate clearance and metabolic vulnerability across 148 cortical
-  regions. The repository also documents the separate Track B K4 P2 study
-  of 50,000 paired synthetic profiles in major depressive disorder research.
+  Research code for a stochastic model of astrocytic energy supply, glutamate
+  clearance and metabolic reserve in 148 cortical regions. Track B compares
+  two formulations in 50,000 paired synthetic profiles. The repository
+  provides simulation entry points, verification scripts and figure generation.
 keywords:
   - computational neuroscience
   - bioenergetics
-  - stochastic dynamics
   - astrocytes
   - major depressive disorder
-  - scientific computing
+  - stochastic dynamics
   - Monte Carlo
 references:
+  - type: data
+    title: "The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research — Monte Carlo Dataset and Reproducibility Archive"
+    authors:
+      - family-names: Cefiyana
+        orcid: "https://orcid.org/0009-0008-4324-9515"
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.25507760"
+    url: "https://doi.org/10.5281/zenodo.25507760"
   - type: unpublished
     title: "The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research"
     authors:
       - family-names: Cefiyana
         orcid: "https://orcid.org/0009-0008-4324-9515"
     year: 2026
-    version: "1.1"
-    notes: "Manuscript revision describing Track B v2.1, K4 P2. The historical source tag covers a different experiment."
-  - type: unpublished
-    title: "The Bioenergetic Stability Index (ISB): A Multi-Scale Stochastic-Spatiotemporal Framework of Focal Phase Transitions in Major Depressive Phenotypes"
-    authors:
-      - family-names: Cefiyana
-        orcid: "https://orcid.org/0009-0008-4324-9515"
-    year: 2026
-    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6913658"
-    notes: "Earlier manuscript title. Check the version displayed by the SSRN record."
+    url: "https://ssrn.com/abstract=6913658"
+    notes: "SSRN manuscript. Identify the revision consulted."

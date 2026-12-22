@@ -3,9 +3,21 @@
 
 **When does a local increase in demand leave astrocytes short of ATP, and how long does the deficit last?** ISB studies this question in a stochastic model of 148 cortical regions. It links energy supply, glutamate clearance and metabolic reserve. Major depressive disorder (MDD) motivates the research question. All profiles in the simulation are synthetic.
 
-[Study design and evidence](docs/K4_P2.md) · [Research roadmap](ROADMAP.md) · [Version history](RELEASE_NOTES.md) · [How to contribute](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[Monte Carlo dataset on Zenodo](https://doi.org/10.5281/zenodo.25507760) · [Manuscript on SSRN](https://ssrn.com/abstract=6913658) · [Code and notebooks](K4_P2/) · [Research roadmap](ROADMAP.md)
 
-> **Which version do you need?** The findings below describe **Track B v2.1, K4 P2**, reported in manuscript v1.1. The code, metadata and figures in this checkout belong to the [historical research baseline](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/releases/tag/v0.1.0-research-baseline). Reproducing K4 P2 requires separate files. This documentation update includes no new solver, dataset or manuscript release.
+## Start here
+
+**Track B** is the completed paired simulation. The [Zenodo archive](https://doi.org/10.5281/zenodo.25507760) contains the inputs, saved results, execution notebook and analysis package. The [GitHub implementation](K4_P2/) contains the four modules, two notebooks and CPU verification scripts.
+
+| I want to… | Start with |
+| --- | --- |
+| Inspect the study design, outcomes and limitations | [Study and evidence guide](docs/K4_P2.md) |
+| Regenerate all seven manuscript figures | [Self-contained figures notebook](K4_P2/reproducibility/ISB_Figures_Colab_v1.1.ipynb) or [Python plotting script](K4_P2/reproducibility/make_figures.py) |
+| Verify the paired results and printed values | [CPU instructions](K4_P2/README.md#verify-the-saved-results), [analysis checks](K4_P2/reproducibility/verify_results.py) and [manuscript checks](K4_P2/reproducibility/checks/verify_printed.py) |
+| Review the complete simulation workflow | [Five-cell notebook](K4_P2/ISB_K4_P2_Track_B_5Cells.ipynb) and [runtime requirements](K4_P2/README.md#review-the-simulation-workflow) |
+| Compare the original study, Track A and Track B | [Experiment comparison](ROADMAP.md#three-experimental-designs) and [historical source](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/SRC) |
+
+The CPU checks use saved observations. The execution notebook can submit paid jobs to Modal. The [analysis dependencies](K4_P2/reproducibility/requirements.txt) apply to the CPU checks. The top-level requirements file belongs to the original study.
 
 ## What the paired experiment found
 
@@ -25,37 +37,28 @@ The descriptive 95% simulation interval for the frequency difference was **7.633
 
 All affected profiles in the primary panel met the model recovery rule within follow-up. In a separate test near a turning point, event classifications agreed across the tested grids while terminal errors for glutamate and reserve grew. Four prespecified questions about feedback, prediction, noise sensitivity and localization remain **inconclusive**. See the [paired counts, numerical checks and interpretation](docs/K4_P2.md).
 
-## Find the right material
+## Computational implementation
 
-| Goal | Where to start |
+| Module | Role |
 | --- | --- |
-| Check the K4 P2 results | [Evidence guide](docs/K4_P2.md) with the paired table, observation rules, file names and CPU checks for the separate analysis package |
-| Inspect the original experiment with 200,000 trajectories | [Tagged methods and results](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/blob/v0.1.0-research-baseline/README.md) and [historical Kaggle dataset](https://www.kaggle.com/datasets/cefiyana/isb-monte-carlo-200k-subject) |
-| Browse the original implementation | [Source code](SRC/), [metadata](ISB_Empirical_Vault/), [seven historical figures](Manuscript_Figures/) and [environment requirements](requirements.txt) |
-| Locate earlier deposits | [Zenodo collection](https://doi.org/10.5281/zenodo.18289323) and [version-specific links](RELEASE_NOTES.md) |
+| [01 · Inputs](K4_P2/ISB_Module_01.py) | Assemble the scientific inputs and experimental schedule |
+| [02 · References](K4_P2/ISB_Module_02.py) | Evaluate CPU references and numerical controls |
+| [03 · Simulation](K4_P2/ISB_Module_03.py) | Coordinate trajectory execution and recovery |
+| [04 · Analysis](K4_P2/ISB_Module_04.py) | Compute summaries, statistical checks and reports |
 
-### Working with the historical code
+These are entry points. The execution notebook combines them with the runtime from Zenodo. The [evidence crosswalk](K4_P2/reproducibility/EVIDENCE.md) maps figures and claims to the files inside the analysis package.
 
-The [setup guide](RELEASE_NOTES.md#historical-environment) covers dependencies, input paths and the execution order. The first three scripts use a vault relative to their location when run as files. The fourth looks for archived outputs in Kaggle input directories. Inspect paths before running any stage.
+## Original study
 
-| Stage | Entry point | Purpose |
-| --- | --- | --- |
-| 1 | [Data ingestion](SRC/script01_data_ingestion.py) | Build the atlas-based graph and parameter arrays |
-| 2 | [Spatiotemporal engine](SRC/script02_sde_pde_engine.py) | Run the parameter sweep and recovery experiments |
-| 3 | [Monte Carlo](SRC/script03_multigpu_montecarlo.py) | Evaluate 100,000 historical profiles under two regimes in PyTorch |
-| 4 | [Visualization](SRC/script04_master_visual_engine.py) | Render the historical figures from saved arrays and tables |
-
-The name `ISB_Empirical_Vault` covers a mixture of atlas information, modeling assumptions and synthetic inputs. The historical regional capacity gradients are geometric approximations. They do not represent direct regional measurements of transporter density.
+The original 200,000-trajectory study used different event rules, random inputs and supply assumptions. Its [scripts](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/SRC), [regional metadata](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/ISB_Empirical_Vault), [figures](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/Manuscript_Figures) and [methods](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/blob/v0.1.0-research-baseline/README.md) remain available in the [historical release](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/releases/tag/v0.1.0-research-baseline). See the [version history](RELEASE_NOTES.md) before comparing results.
 
 ## Citation and use
 
-For the computational study, identify the manuscript revision you consulted.
+- **Dataset.** Cefiyana (2026). *The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research — Monte Carlo Dataset and Reproducibility Archive*. Zenodo. [10.5281/zenodo.25507760](https://doi.org/10.5281/zenodo.25507760).
+- **Manuscript.** Cefiyana (2026). *The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research*. [SSRN record](https://ssrn.com/abstract=6913658). Identify the revision you consulted.
+- **Software.** Cite the Git commit or tag used in your analysis. See [CITATION.cff](CITATION.cff) and the [contribution guide](CONTRIBUTING.md).
 
-> Cefiyana (2026). *The Bioenergetic Stability Index (ISB): A Computational Framework for Major Depressive Disorder Research*. Manuscript v1.1, Track B v2.1, K4 P2.
-
-Check the title and revision on the [SSRN record](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6913658) before citing it. For software, cite the exact commit or tag using [CITATION.cff](CITATION.cff). For data, cite the specific deposit used. The earlier dataset and manuscript identifiers are listed in the [version history](RELEASE_NOTES.md#earlier-research-records).
-
-The [GNU GPL v3](LICENSE) governs the source code. The historical manuscript carries separate CC BY-NC 4.0 terms. Dataset and third-party licenses apply separately. ISB has no clinical validation and provides no diagnostic or treatment guidance.
+The [license](LICENSE) covers the repository source code. Consult the publication records for the terms governing the dataset, manuscript and third-party materials. ISB has no clinical validation and provides no diagnostic or treatment guidance.
 
 **Cefiyana** · Independent researcher and maintainer, Indonesia
 

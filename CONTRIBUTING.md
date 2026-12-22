@@ -11,7 +11,7 @@ The Bioenergetic Stability Index (ISB) welcomes contributions in computational n
 
 ## Identify the study
 
-For [historical code](RELEASE_NOTES.md#historical-environment), include the Git tag or commit, the stage in `SRC/` and any local path changes. For [Track B K4 P2](docs/K4_P2.md), give the manuscript revision, the relevant table, figure or test ID and the version or checksum of the evidence you inspected. Say whether you checked a saved summary, regenerated a figure or reran the solver.
+For [historical code](RELEASE_NOTES.md#historical-environment), include the Git tag or commit, the stage in the [tagged source directory](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/SRC) and any local path changes. For [Track B K4 P2](docs/K4_P2.md), give the manuscript revision, the relevant table, figure or test ID and the version or checksum of the evidence you inspected. Say whether you checked a saved summary, regenerated a figure or reran the solver.
 
 When reporting numerical differences, preserve profile pairing and the exact observation rule. Give the reference calculation, tolerance, number of affected profiles and whether the difference changes event status, timing, site, recovery or only a state value. A small example with synthetic inputs is welcome.
 
@@ -24,7 +24,7 @@ Do not post private clinical data, credentials, proprietary materials or third-p
 ## Submit a contribution
 
 1. Fork the repository and create a descriptive branch.
-2. Inspect the relevant code under `SRC/` and review the historical experiment configuration before executing it. See the [historical environment notes](RELEASE_NOTES.md#historical-environment) for Kaggle-specific paths. For a study documentation change, identify the exact evidence supporting it.
+2. For the current study, inspect the [Track B code](K4_P2/) and state which files from [Zenodo](https://doi.org/10.5281/zenodo.25507760) you used. Follow the [CPU verification instructions](K4_P2/README.md#verify-the-saved-results) before proposing a change to an analysis. The [historical environment](RELEASE_NOTES.md#historical-environment) belongs to the original study.
 3. Keep changes focused. Distinguish documentation corrections, implementation fixes, numerical methods, model assumptions and biological parameter changes.
 4. Support the change with analytical derivations, dimensional checks, small-scale numerical tests, convergence studies, controls or reproducible statistical comparisons as appropriate. Record settings, seeds, input provenance and observed outputs.
 5. Preserve historical outputs. Store new experimental results separately, with a clear version or commit reference. Do not overwrite archived evidence to make it agree with a revised model.
