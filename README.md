@@ -15,7 +15,7 @@
 | Regenerate all seven manuscript figures | [Self-contained figures notebook](K4_P2/reproducibility/ISB_Figures_Colab_v1.1.ipynb) or [Python plotting script](K4_P2/reproducibility/make_figures.py) |
 | Verify the paired results and printed values | [CPU instructions](K4_P2/README.md#verify-the-saved-results), [analysis checks](K4_P2/reproducibility/verify_results.py) and [manuscript checks](K4_P2/reproducibility/checks/verify_printed.py) |
 | Review the complete simulation workflow | [Five-cell notebook](K4_P2/ISB_K4_P2_Track_B_5Cells.ipynb) and [runtime requirements](K4_P2/README.md#review-the-simulation-workflow) |
-| Compare the original study, Track A and Track B | [Experiment comparison](ROADMAP.md#three-experimental-designs) and [historical source](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/SRC) |
+| Compare the original study, Track A and Track B | [Comparative atlas (PDF)](docs/ISB_Comparative_Atlas.pdf) · [Designs and funding priorities](ROADMAP.md#three-experimental-designs) · [Historical source](https://github.com/cefiyana-clover/ISB_Stochastic_Framework/tree/v0.1.0-research-baseline/SRC) |
 
 The CPU checks use saved observations. The execution notebook can submit paid jobs to Modal. The [analysis dependencies](K4_P2/reproducibility/requirements.txt) apply to the CPU checks. The top-level requirements file belongs to the original study.
 
@@ -36,6 +36,10 @@ The descriptive 95% simulation interval for the frequency difference was **7.633
 **Why the index alone is insufficient.** Both runs of each profile had the same baseline capacity-to-load score. Yet 4,015 profiles confirmed only in II and 113 only in I. A rule using the baseline score alone must give each pair the same answer, so it cannot reproduce both outcomes for those 4,128 pairs.
 
 All affected profiles in the primary panel met the model recovery rule within follow-up. In a separate test near a turning point, event classifications agreed across the tested grids while terminal errors for glutamate and reserve grew. Four prespecified questions about feedback, prediction, noise sensitivity and localization remain **inconclusive**. See the [paired counts, numerical checks and interpretation](docs/K4_P2.md).
+
+## Research priorities
+
+The highest challenge band contained one fifth of the profiles and accounted for 3,165 of the 3,902 net additional confirmations. The [comparative atlas (PDF)](docs/ISB_Comparative_Atlas.pdf) shows the [breakdown across all 20 cells](docs/K4_P2.md#reproduce-the-atlas-breakdown). The [roadmap](ROADMAP.md#proposed-order-of-work) prioritizes independent numerical checks before a decision on the proposed million-profile Track A experiment.
 
 ## Computational implementation
 
